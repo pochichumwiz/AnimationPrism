@@ -571,12 +571,8 @@ void AccountList::setListFilePath(QString path, bool autosave)
 
 bool AccountList::anyAccountIsValid()
 {
-    for (auto account : m_accounts) {
-        if (account->ownsMinecraft()) {
-            return true;
-        }
-    }
-    return false;
+    // ZXC: любой аккаунт (в том числе офлайн) считается рабочим, как во Freesm Launcher
+    return !m_accounts.isEmpty();
 }
 
 void AccountList::fillQueue()
