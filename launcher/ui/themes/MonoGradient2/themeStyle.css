@@ -1,0 +1,142 @@
+/* ===== Окна: чёрно-белый градиент ===== */
+QMainWindow, QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:0.6, y2:1,
+                stop:0 #000000, stop:0.55 #151515, stop:1 #3a3a3a);
+}
+
+/* ===== Кнопки: «металл», светлая кромка сверху ===== */
+QPushButton, QToolButton {
+    color: #ffffff;
+    border: 1px solid #4d4d4d;
+    border-top: 1px solid #a6a6a6;
+    border-radius: 10px;
+    padding: 6px 16px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #4c4c4c, stop:0.5 #2a2a2a, stop:0.51 #1f1f1f, stop:1 #101010);
+}
+QPushButton:hover, QToolButton:hover {
+    border: 1px solid #bdbdbd;
+    border-top: 1px solid #ffffff;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #727272, stop:0.5 #444444, stop:0.51 #333333, stop:1 #1c1c1c);
+}
+QPushButton:pressed, QToolButton:pressed, QPushButton:checked, QToolButton:checked {
+    border: 1px solid #ffffff;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #141414, stop:1 #333333);
+}
+QPushButton:disabled, QToolButton:disabled {
+    color: #777777;
+    border: 1px solid #333333;
+    background: #141414;
+}
+QToolButton::menu-indicator { image: none; }
+
+/* ===== Консоль и поля ввода ===== */
+QPlainTextEdit, QTextEdit, QTextBrowser {
+    color: #ededed;
+    border: 1px solid #5a5a5a;
+    border-radius: 8px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #030303, stop:1 #222222);
+    selection-background-color: #e6e6e6;
+    selection-color: #000000;
+}
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    color: #f2f2f2;
+    border: 1px solid #5a5a5a;
+    border-radius: 7px;
+    padding: 3px 8px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0c0c0c, stop:1 #202020);
+    selection-background-color: #e6e6e6;
+    selection-color: #000000;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border: 1px solid #ffffff; }
+QComboBox QAbstractItemView {
+    background: #101010;
+    border: 1px solid #666666;
+    selection-background-color: #dcdcdc;
+    selection-color: #000000;
+}
+
+/* ===== Списки ===== */
+QListView, QTreeView, QTableView {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #070707, stop:1 #202020);
+    alternate-background-color: #171717;
+    border: 1px solid #4f4f4f;
+    border-radius: 6px;
+    selection-background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #b5b5b5);
+    selection-color: #000000;
+}
+QHeaderView::section {
+    color: #ffffff;
+    padding: 4px 8px;
+    border: none;
+    border-right: 1px solid #333333;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a3a3a, stop:1 #161616);
+}
+
+/* ===== Меню ===== */
+QMenu {
+    background: #0e0e0e;
+    border: 1px solid #5a5a5a;
+    padding: 4px;
+}
+QMenu::item { padding: 5px 24px; border-radius: 5px; color: #f0f0f0; }
+QMenu::item:selected {
+    color: #000000;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ffffff, stop:1 #b8b8b8);
+}
+QMenu::separator { height: 1px; background: #3d3d3d; margin: 4px 8px; }
+
+/* ===== Вкладки ===== */
+QTabWidget::pane { border: 1px solid #4f4f4f; border-radius: 6px; }
+QTabBar::tab {
+    color: #cfcfcf;
+    padding: 6px 16px;
+    border: 1px solid #3d3d3d;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2c2c2c, stop:1 #121212);
+}
+QTabBar::tab:selected {
+    color: #000000;
+    border-color: #ffffff;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #bdbdbd);
+}
+QTabBar::tab:hover:!selected { color: #ffffff; border-color: #9a9a9a; }
+
+/* ===== Прогресс, ползунки, скроллбары ===== */
+QProgressBar {
+    color: #ffffff;
+    text-align: center;
+    border: 1px solid #5a5a5a;
+    border-radius: 7px;
+    background: #0b0b0b;
+}
+QProgressBar::chunk {
+    border-radius: 6px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #5a5a5a, stop:1 #ffffff);
+}
+QScrollBar:vertical { background: #0b0b0b; width: 12px; margin: 0; }
+QScrollBar::handle:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #8a8a8a, stop:1 #3a3a3a);
+    border-radius: 5px; min-height: 30px;
+}
+QScrollBar:horizontal { background: #0b0b0b; height: 12px; margin: 0; }
+QScrollBar::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #8a8a8a, stop:1 #3a3a3a);
+    border-radius: 5px; min-width: 30px;
+}
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+
+/* ===== Панели ===== */
+QToolBar, QStatusBar, QMenuBar {
+    color: #f0f0f0;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #000000, stop:1 #2e2e2e);
+    border: none;
+}
+QMenuBar::item:selected { background: #d6d6d6; color: #000000; border-radius: 5px; }
+QGroupBox { border: 1px solid #4f4f4f; border-radius: 8px; margin-top: 10px; padding-top: 8px; }
+QGroupBox::title { color: #ffffff; subcontrol-origin: margin; left: 10px; padding: 0 4px; }
+QToolTip { color: #ffffff; background: #000000; border: 1px solid #bdbdbd; padding: 3px; }

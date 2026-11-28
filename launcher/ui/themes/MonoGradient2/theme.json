@@ -1,0 +1,19 @@
+{
+  "name": "Mono Gradient 2",
+  "widgets": "Fusion",
+  "colors": {
+    "AlternateBase": "#1a1a1a",
+    "Base": "#0b0b0b",
+    "BrightText": "#ffffff",
+    "Button": "#2a2a2a",
+    "ButtonText": "#f2f2f2",
+    "Highlight": "#d9d9d9",
+    "HighlightedText": "#000000",
+    "Link": "#ffffff",
+    "Text": "#f2f2f2",
+    "ToolTipBase": "#1a1a1a",
+    "ToolTipText": "#ffffff",
+    "Window": "#101010",
+    "WindowText": "#f2f2f2"
+  }
+}
