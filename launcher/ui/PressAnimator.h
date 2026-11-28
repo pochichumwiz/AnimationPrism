@@ -1,6 +1,7 @@
 #pragma once
 #include <QAbstractAnimation>
 #include <QAbstractButton>
+#include <QAbstractItemView>
 #include <QComboBox>
 #include <QEasingCurve>
 #include <QEvent>
@@ -14,7 +15,7 @@
 // Плавная реакция на мышь для ВСЕХ окон (в том числе окна консоли):
 //  - кнопки (QAbstractButton: кнопки, галочки, переключатели): плавное затемнение при наведении,
 //    мягкое "вдавливание" при нажатии и долгое плавное возвращение
-//  - вкладки (QTabBar) и выпадающие списки (QComboBox): плавный "пульс" при нажатии
+//  - вкладки (QTabBar), выпадающие списки (QComboBox) и списки/таблицы (выбор строки): плавный "пульс" при нажатии
 // Без Q_OBJECT, поэтому CMake менять не нужно.
 class PressAnimator : public QObject {
    public:
@@ -31,7 +32,10 @@ class PressAnimator : public QObject {
 
         auto* w = static_cast<QWidget*>(obj);
         const bool isButton = qobject_cast<QAbstractButton*>(w) != nullptr;
-        const bool isOther = qobject_cast<QTabBar*>(w) != nullptr || qobject_cast<QComboBox*>(w) != nullptr;
+        bool isViewport = false;
+        if (auto* view = qobject_cast<QAbstractItemView*>(w->parentWidget()))
+            isViewport = (view->viewport() == w);
+        const bool isOther = isViewport || qobject_cast<QTabBar*>(w) != nullptr || qobject_cast<QComboBox*>(w) != nullptr;
         if (!isButton && !isOther)
             return false;
         if (!w->isEnabled())
@@ -39,7 +43,7 @@ class PressAnimator : public QObject {
 
         switch (t) {
             case QEvent::MouseButtonPress:
-                animate(w, isButton ? 0.40 : 0.60, 140, QEasingCurve::OutQuad);
+                animate(w, isButton ? 0.40 : (isViewport ? 0.82 : 0.60), 140, QEasingCurve::OutQuad);
                 break;
             case QEvent::MouseButtonRelease:
                 animate(w, (isButton && w->underMouse()) ? 0.88 : 1.0, 560, QEasingCurve::OutCubic);
@@ -49,7 +53,7 @@ class PressAnimator : public QObject {
                     animate(w, 0.88, 280, QEasingCurve::OutCubic);
                 break;
             case QEvent::Leave:
-                if (isButton || isOther)
+                if (isButton)
                     animate(w, 1.0, 380, QEasingCurve::OutCubic);
                 break;
             default:
